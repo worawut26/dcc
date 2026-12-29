@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
+import FloatingContact from "../components/FloatingContact";
 
 const brands = [
   "asus", "hp", "dell", "lenovo", "msi",
@@ -101,37 +102,57 @@ const customers = [
 
 // รายชื่อโลโก้ลูกค้า (แถว1)
 const customerLogos = [
-  { name: "Customer 1", logo: "https://img1.pic.in.th/images/808f2960-1e2e-4737-9cdf-a957b99b9010.png" },
-  { name: "Customer 2", logo: "https://img2.pic.in.th/chg9.png" },
-  { name: "Customer 3", logo: "https://img1.pic.in.th/images/ch11.png" },
-  { name: "Customer 4", logo: "https://img2.pic.in.th/chg304.png" },
-  { name: "Customer 5", logo: "https://img2.pic.in.th/chgch.png" },
-  { name: "Customer 6", logo: "https://img1.pic.in.th/images/chgly.png" },
-  { name: "Customer 7", logo: "https://img1.pic.in.th/images/chgms.png" },
-  { name: "Customer 8", logo: "https://img2.pic.in.th/rpc.png" },
-  { name: "Customer 9", logo: "https://img1.pic.in.th/images/ramcec2d986a03bc909.png" },
-  { name: "Customer 10", logo: "https://img2.pic.in.th/TH1.png" },
-  { name: "Customer 11", logo: "https://img2.pic.in.th/vpr.png" },
-  { name: "Customer 12", logo: "https://img2.pic.in.th/7b7252cb-4d82-4552-9bef-0ac3a35d9c60.png" },
-  { name: "Customer 13", logo: "https://img2.pic.in.th/kt-Photoroom.png" },
-  { name: "Customer 14", logo: "https://img1.pic.in.th/images/spd238dbb9f51bba61.png" },
-  { name: "Customer 15", logo: "https://img2.pic.in.th/spk.png" },
-  { name: "Customer 16", logo: "https://img1.pic.in.th/images/spl.png" },
-  { name: "Customer 17", logo: "https://img2.pic.in.th/spn.png" },
-  { name: "Customer 18", logo: "https://img1.pic.in.th/images/sps.png" },
-  { name: "Customer 19", logo: "https://img1.pic.in.th/images/spsk.png" },
-  { name: "Customer 20", logo: "https://img2.pic.in.th/spt.png" },
-  { name: "Customer 21", logo: "https://img2.pic.in.th/yh.png" },
-  { name: "Customer 22", logo: "https://img1.pic.in.th/images/KRNKR.png" },
-  { name: "Customer 23", logo: "https://img2.pic.in.th/nvm9.png" },
-  { name: "Customer 24", logo: "https://img1.pic.in.th/images/pcv.png" },
-  { name: "Customer 25", logo: "https://img1.pic.in.th/images/KRNKR.png" },
-  { name: "Customer 26", logo: "https://img2.pic.in.th/skv.png" },
-  { name: "Customer 27", logo: "https://img2.pic.in.th/pcr.png" },
-  { name: "Customer 28", logo: "https://img1.pic.in.th/images/siam.png" },
-  { name: "Customer 29", logo: "https://img1.pic.in.th/images/pmt-Photoroom.png" },
-  { name: "Customer 30", logo: "https://img1.pic.in.th/images/tms87d26f18df725c7e.png" },
-  { name: "Customer 31", logo: "https://img1.pic.in.th/images/dtim.png" },
+  { name: "Customer 1", logo: "/customers/chg.png" },
+  { name: "Customer 2", logo: "/customers/chg9.png" },
+  { name: "Customer 3", logo: "/customers/ch11.png" },
+  { name: "Customer 4", logo: "/customers/chg304.png" },
+  { name: "Customer 5", logo: "/customers/chgch.png" },
+  { name: "Customer 6", logo: "/customers/chgly.png" },
+  { name: "Customer 7", logo: "/customers/chgms.png" },
+  { name: "Customer 8", logo: "/customers/rpc.png" },
+  { name: "Customer 9", logo: "/customers/ram.png" },
+  { name: "Customer 10", logo: "/customers/brrr.png" },
+  { name: "Customer 11", logo: "/customers/cmr.png" },
+  { name: "Customer 12", logo: "/customers/CYPR.png" },
+  { name: "Customer 13", logo: "/customers/hrpr.png" },
+  { name: "Customer 14", logo: "/customers/kkr.png" },
+  { name: "Customer 15", logo: "/customers/mlr.png" },
+  { name: "Customer 16", logo: "/customers/msr.png" },
+  { name: "Customer 17", logo: "/customers/pr.png" },
+  { name: "Customer 18", logo: "/customers/pyr.png" },
+  { name: "Customer 19", logo: "/customers/kkr.jpg" },
+  { name: "Customer 20", logo: "/customers/KRNKR.png" },
+  { name: "Customer 21", logo: "/customers/ln.png" },
+  { name: "Customer 22", logo: "/customers/nvm9.png" },
+  { name: "Customer 23", logo: "/customers/pcr.png" },
+  { name: "Customer 24", logo: "/customers/pcv.png" },
+  { name: "Customer 25", logo: "/customers/skv.png" },
+  { name: "Customer 26", logo: "/customers/rjr.png" },
+  { name: "Customer 27", logo: "/customers/TH1.png" },
+  { name: "Customer 28", logo: "/customers/THT.png" },
+  { name: "Customer 29", logo: "/customers/srv.png" },
+  { name: "Customer 30", logo: "/customers/THGCP.png" },
+  { name: "Customer 31", logo: "/customers/kt.png" },
+  { name: "Customer 32", logo: "/customers/sp.png" },
+  { name: "Customer 33", logo: "/customers/spk.png" },
+  { name: "Customer 34", logo: "/customers/spl.png" },
+  { name: "Customer 35", logo: "/customers/spn.png" },
+  { name: "Customer 36", logo: "/customers/sps.png" },
+  { name: "Customer 37", logo: "/customers/spsk.png" },
+  { name: "Customer 38", logo: "/customers/spt.png" },
+  { name: "Customer 39", logo: "/customers/yh.png" },
+  { name: "Customer 40", logo: "/customers/vpr.png" },
+  { name: "Customer 41", logo: "/customers/vpp.png" },
+  { name: "Customer 42", logo: "/customers/vpa.png" },
+  { name: "Customer 43", logo: "/customers/vprl.png" },
+  { name: "Customer 44", logo: "/customers/vprsm.png" },
+  { name: "Customer 45", logo: "/customers/vps.png" },
+  { name: "Customer 46", logo: "/customers/siam.png" },
+  { name: "Customer 47", logo: "/customers/dtim.png" },
+  { name: "Customer 48", logo: "/customers/tms ok.png" },
+  { name: "Customer 49", logo: "/customers/pmt.png" },
+  
+  
 ];
 
 // รายชื่อโลโก้ลูกค้า (แถว2)
@@ -234,9 +255,9 @@ export default function Home() {
             <div className="relative group">
               <div className="absolute -inset-4 bg-gradient-to-r from-[#003d7a] to-[#00a8e8] rounded-3xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
               <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
-                <img 
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663589777581/LzXtMoBurqWYCKUeAdRL3f/about-bg-JH2oG4ofn6YrZUnaGPAWnv.webp" 
-                  alt="Dynamic Computer Team" 
+                <img
+                  src="/photo/dcc.jpg"
+                  alt="Dynamic Computer Team"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -347,6 +368,53 @@ export default function Home() {
             ))}
           </div>
 
+          
+          {/* HP Service Center */}
+          <div className="mt-8 rounded-[32px] overflow-hidden shadow-2xl border border-white/10" style={{ background: "linear-gradient(135deg, #1a2a4a 0%, #0d1f3c 100%)" }}>
+            {/* Header */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 px-10 md:px-16 pt-10 pb-8 border-b border-white/10">
+              <div className="flex items-center gap-5">
+                <div className="bg-white rounded-2xl p-3 flex items-center justify-center shadow-lg">
+                  <img src="/brands/HP.png" alt="HP" className="h-8 w-auto object-contain" />
+                </div>
+                <div>
+                  <div className="text-[12px] font-[600] text-[#00a8e8] tracking-widest uppercase mb-1">Authorized Service Center</div>
+                  <h3 className="text-[24px] md:text-[30px] font-[800] text-white leading-tight">HP Service Center</h3>
+                </div>
+              </div>
+              <Link href="/contact" className="shrink-0 px-6 py-3 bg-[#00a8e8] text-white rounded-full font-[700] text-[14px] hover:bg-[#0088cc] transition-colors">
+                นัดหมายซ่อม
+              </Link>
+            </div>
+
+            {/* Printer Service Highlight */}
+            <div className="px-10 md:px-16 py-10">
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-[28px]">🖨️</span>
+                <h4 className="text-[20px] font-[800] text-white">บริการซ่อมและบำรุงรักษาเครื่องพิมพ์ HP</h4>
+              </div>
+              <p className="text-[15px] text-white/70 leading-[1.8] mb-8 max-w-[800px]">
+                ศูนย์บริการเครื่องพิมพ์ HP อย่างเป็นทางการ ครอบคลุมทั้ง LaserJet, InkJet, OfficeJet และ DesignJet โดยช่างเทคนิคที่ผ่านการรับรองจาก HP ใช้อะไหล่แท้ 100% รับประกันงานซ่อม 90 วัน
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                {[
+                  { icon: "🔍", title: "ตรวจเช็คอาการ", desc: "ตรวจสอบอาการและแจ้งใบเสนอราคาก่อนซ่อม" },
+                  { icon: "⚙️", title: "อะไหล่แท้ HP", desc: "มั่นใจอะไหล่แท้ 100% จาก HP" },
+                  { icon: "🛡️", title: "รับประกัน 90 วัน", desc: "คุ้มครองงานซ่อมทุกชิ้นงานหลังรับเครื่องคืน" },
+                  { icon: "📅", title: "PM รายปี", desc: "สัญญาบำรุงรักษาเชิงป้องกันสำหรับองค์กร" },
+                ].map((item, i) => (
+                  <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all">
+                    <div className="text-[28px] mb-3">{item.icon}</div>
+                    <div className="text-[15px] font-[700] text-white mb-2">{item.title}</div>
+                    <div className="text-[13px] text-white/60 leading-[1.6]">{item.desc}</div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          </div>
+<br /><br /><br />
           {/* Featured Service */}
           <div className="bg-white rounded-[32px] overflow-hidden shadow-2xl flex flex-col md:flex-row">
             <div className="md:w-1/2 bg-[#00a8e8] p-12 md:p-16 text-white flex flex-col justify-center">
@@ -374,6 +442,8 @@ export default function Home() {
               ))}
             </div>
           </div>
+
+
         </div>
       </section>
 
@@ -407,16 +477,16 @@ export default function Home() {
 
           {/* Infinite Marquee Slider */}
         <div className="relative flex overflow-x-hidden pt-0 pb-10">
-          <div className="animate-marquee whitespace-nowrap flex">
+          <div className="animate-marquee-slow whitespace-nowrap flex">
             {[...customerLogos, ...customerLogos].map((customer, index) => (
-              <div 
-                key={index} 
-                className="mx-8 flex items-center justify-center bg-[#F8FAFC] p-8 rounded-2xl w-[250px] h-[120px] border border-gray-100 hover:border-[#00a8e8] transition-all duration-300"
+              <div
+                key={index}
+                className="mx-10 flex items-center justify-center bg-[#F8FAFC] p-10 rounded-2xl w-[320px] h-[160px] border border-gray-100 hover:border-[#00a8e8] transition-all duration-300"
               >
-                <img 
-                  src={customer.logo} 
-                  alt={customer.name} 
-                  className="max-w-full max-h-[120px] object-contain transition-all duration-500"
+                <img
+                  src={customer.logo}
+                  alt={customer.name}
+                  className="max-w-full max-h-[140px] object-contain transition-all duration-500"
                 />
               </div>
             ))}
@@ -533,6 +603,9 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Contact Button */}
+      <FloatingContact />
     </main>
   );
 }

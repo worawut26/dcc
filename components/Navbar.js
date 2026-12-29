@@ -36,12 +36,12 @@ export default function Navbar() {
   const navLinks = [
     { label: "หน้าแรก", href: "/" },
     { label: "สินค้า", href: "/products" },
+    { label: "พันธมิตร", href: "/partner" },
     { label: "เกี่ยวกับเรา", href: "/#about" },
     { label: "โซลูชั่น", href: "/#business" },
     { label: "บริการ", href: "/#services" },
     { label: "ลูกค้าของเรา", href: "/#customers" },
     { label: "สมัครงาน", href: "/careers" },
-    
   ];
 
   return (
@@ -98,8 +98,8 @@ export default function Navbar() {
                 href={link.href} 
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`transition ${
-                  (link.href === "/careers" && pathname === "/careers") || (link.href === "/contact" && pathname === "/contact")
-                    ? "text-[#003d7a]"
+                  pathname === link.href
+                    ? "text-[#003d7a] font-[700]"
                     : "text-[#333] hover:text-[#003d7a]"
                 }`}
               >
@@ -155,7 +155,7 @@ export default function Navbar() {
                 href={link.href} 
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`transition ${
-                  (link.href === "/careers" && pathname === "/careers") || (link.href === "/contact" && pathname === "/contact")
+                  pathname === link.href
                     ? "text-[#003d7a] font-bold"
                     : "text-[#333] hover:text-[#003d7a]"
                 }`}

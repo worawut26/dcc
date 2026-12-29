@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import Navbar from "../../components/Navbar";
+import FloatingContact from "../../components/FloatingContact";
 import emailjs from "@emailjs/browser";
 
 const contactInfo = [
@@ -18,7 +19,7 @@ const contactInfo = [
   {
     icon: "✉️",
     title: "อีเมล",
-    content: "lerson@dynamiccomputer.co.th"
+    content: "dcc@dynamiccomputer.co.th"
   },
   {
     icon: "🕐",
@@ -32,37 +33,37 @@ const departments = [
     name: "Lerson Pueksaman",
     position: "Project Manager",
     email: "lerson@dynamiccomputer.co.th",
-    phone: "089-986-9592"
+
   },
   {
     name: "Watchara Sarika",
     position: "Account  Manager",
     email: "watchara@dynamiccomputer.co.th",
-    phone: "090-101-5581"
+
   },
   {
     name: "Thienthlawin Eakthienru",
     position: "Project Engineer",
     email: "ttw@dynamiccomputer.co.th",
-    phone: "092-726-6886"
+
   },
   {
     name: "Worawut Nimmananukroh",
     position: "Technical Sales Support",
     email: "worawut.n@dynamiccomputer.co.th",
-    phone: "092-453-4646"
+
   },
   {
-    name: "Thongchai Suwannapong",
+    name: "Thongchai Sodsee",
     position: "Service Manager",
     email: "thongchai@dynamiccomputer.co.th",
-    phone: "02-933-1500"
+
   },
   {
     name: "Pattanawit Teson",
     position: "IT Support",
     email: "pattanawit.t@dynamiccomputer.co.th",
-    phone: "02-933-1500"
+
   }
 ];
 
@@ -216,12 +217,14 @@ export default function ContactPage() {
                       {dept.email}
                     </a>
                   </div>
+                  {/*
                   <div className="flex items-center gap-3">
                     <span className="text-[16px]">📞</span>
                     <a href={`tel:${dept.phone}`} className="text-[14px] text-[#666] hover:text-[#00a8e8] transition-colors">
                       {dept.phone}
                     </a>
                   </div>
+                  */}
                 </div>
               </div>
             ))}
@@ -355,6 +358,9 @@ export default function ContactPage() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Contact Button */}
+      <FloatingContact />
     </main>
   );
 }
